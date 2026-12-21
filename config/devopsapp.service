@@ -1,0 +1,20 @@
+[Unit]
+Description=STDE202 DevOps Python Application
+After=network.target
+
+[Service]
+Type=simple
+User=devopsapp
+Group=devopsapp
+WorkingDirectory=/opt/devopsapp/app
+EnvironmentFile=/opt/devopsapp/config/.env
+ExecStart=/usr/bin/python3 /opt/devopsapp/app/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
