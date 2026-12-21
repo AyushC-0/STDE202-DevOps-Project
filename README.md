@@ -5,7 +5,7 @@
 
 ## Project Overview
 
-Deploy, secure, monitor and automate a Python web application
+Deploy and maintain a Python web application with automated server provisioning
 using Ubuntu, systemd, nginx and Git.
 
 ## Repository Structure
