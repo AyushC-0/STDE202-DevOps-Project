@@ -1,10 +1,10 @@
 <div align="center">
 
-# STDE202 — DevOps 1
+# STDE202 - DevOps 1
 
 ### Secure deployment. Automated operations. Reproducible infrastructure.
 
-An end-to-end DevOps engineering project built on **Ubuntu 24.04 LTS (WSL2)** — from provisioning a Linux server to deploying, securing, monitoring and recovering a live Python application.
+An end-to-end DevOps engineering project built on **Ubuntu 24.04 LTS (WSL2)** - from provisioning a Linux server to deploying, securing, monitoring and recovering a live Python application.
 
 ![Ubuntu](https://img.shields.io/badge/Ubuntu-24.04_LTS-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white)
