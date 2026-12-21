@@ -5,7 +5,7 @@
 
 ## Project Overview
 
-Deploy, secure, monitor and automate a Python web application
+Deploy and secure a Python web application with HTTPS and restricted network access
 using Ubuntu, systemd, nginx and Git.
 
 ## Repository Structure
