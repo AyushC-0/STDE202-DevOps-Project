@@ -5,7 +5,7 @@
 
 ## Project Overview
 
-Deploy and maintain a Python web application with automated server provisioning
+Deploy and secure a Python web application with automated provisioning, HTTPS and restricted network access
 using Ubuntu, systemd, nginx and Git.
 
 ## Repository Structure
