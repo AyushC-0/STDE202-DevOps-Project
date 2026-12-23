@@ -31,9 +31,9 @@ check() {
     fi
 }
 
-trap 'echo "ERROR: Monitoring failed at line $LINENO" >&2; exit 2' ERR
+trap 'log ERROR "Monitoring failed at line $LINENO"; exit 2' ERR
 
-DISK=$(df -P /opt/devopsapp | awk 'NR==2 {gsub(/%/,"",$5); print $5}')
+DISK=$(df -P -- "${DISK_PATH:-/}" | awk 'NR==2 {gsub(/%/,"",$5); print $5}')
 MEM=$(free | awk '/^Mem:/ {printf "%d",100*($2-$7)/$2}')
 
 cpu_sample() {

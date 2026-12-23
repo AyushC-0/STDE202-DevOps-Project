@@ -29,4 +29,9 @@
   post-deployment endpoint testing.
 
 ## Evidence
-See screenshots 14-21 in docs/screenshots/.
+- [Backend failure](screenshots/14-break-backend-502.png)
+- [Backend diagnosis](screenshots/15-diagnose-backend-service.png)
+- [Root cause](screenshots/16-backend-root-cause.png)
+- [Verified backend recovery](screenshots/17-backend-recovery-verified.png)
+- [Incorrect upstream diagnosis](screenshots/20-nginx-root-cause.png)
+- [Upstream recovery](screenshots/21-fix-nginx-upstream.png)

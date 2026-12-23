@@ -306,7 +306,7 @@ The repository has more than eight meaningful commits covering initialization, a
 
 ### Versioned release
 
-The assignment requires an annotated `v1.0` tag and GitHub release. Release publication was not verified in the supplied lab evidence. Once `main` contains the final documentation and has been pushed, check available tags:
+The assignment requires an annotated `v1.0` tag and GitHub release. Once `main` contains the final documentation and has been pushed, check available tags:
 
 ```bash
 git log --oneline --graph --all

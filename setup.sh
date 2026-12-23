@@ -11,10 +11,12 @@ trap 'echo "[ERROR] Setup failed at line $LINENO" >&2' ERR
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/devopsapp
 
+export DEBIAN_FRONTEND=noninteractive
+
 log "Installing required packages"
 apt-get update
 apt-get install -y git nginx python3 curl dnsutils \
-    iputils-ping iproute2 ufw openssh-server openssl cron
+    iputils-ping iproute2 ufw openssh-server openssl cron logrotate
 
 log "Creating dedicated service user"
 getent group devopsapp >/dev/null || groupadd --system devopsapp
@@ -80,6 +82,8 @@ fi
 
 [[ "$(readlink -f "$LINK")" == "$SITE" ]] || fail "Unexpected nginx site link."
 
+rm -f /etc/nginx/sites-enabled/default
+
 nginx -t || fail "Nginx configuration is invalid."
 
 systemctl enable --now nginx
@@ -125,11 +129,16 @@ install -o root -g devopsapp -m 750 \
     "$ROOT/scripts/monitor.sh" "$APP_DIR/bin/monitor.sh"
 
 cat > /etc/cron.d/devopsapp-monitor <<'CRON'
-*/5 * * * * devopsapp LOG_FILE=/opt/devopsapp/logs/monitor.log /opt/devopsapp/bin/monitor.sh >/dev/null 2>&1
+*/5 * * * * devopsapp LOG_FILE=/opt/devopsapp/logs/monitor.log /opt/devopsapp/bin/monitor.sh >/dev/null 2>>/opt/devopsapp/logs/monitor.log
 CRON
 
 chmod 644 /etc/cron.d/devopsapp-monitor
 systemctl enable --now cron
+
+log "Installing monitor log rotation"
+install -m 644 "$ROOT/config/devopsapp-monitor.logrotate" \
+    /etc/logrotate.d/devopsapp-monitor
+systemctl enable --now logrotate.timer
 
 log "Verifying deployed services"
 systemctl is-active devopsapp nginx ssh cron
