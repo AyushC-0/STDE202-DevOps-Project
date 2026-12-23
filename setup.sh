@@ -14,7 +14,7 @@ APP_DIR=/opt/devopsapp
 log "Installing required packages"
 apt-get update
 apt-get install -y git nginx python3 curl dnsutils \
-    iputils-ping iproute2 ufw openssh-server openssl cron
+    iputils-ping iproute2 ufw openssh-server openssl cron logrotate
 
 log "Creating dedicated service user"
 getent group devopsapp >/dev/null || groupadd --system devopsapp
@@ -132,6 +132,11 @@ CRON
 
 chmod 644 /etc/cron.d/devopsapp-monitor
 systemctl enable --now cron
+
+log "Installing monitor log rotation"
+install -m 644 "$ROOT/config/devopsapp-monitor.logrotate" \
+    /etc/logrotate.d/devopsapp-monitor
+systemctl enable --now logrotate.timer
 
 log "Verifying deployed services"
 systemctl is-active devopsapp nginx ssh cron
