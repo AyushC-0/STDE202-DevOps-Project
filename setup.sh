@@ -11,6 +11,8 @@ trap 'echo "[ERROR] Setup failed at line $LINENO" >&2' ERR
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_DIR=/opt/devopsapp
 
+export DEBIAN_FRONTEND=noninteractive
+
 log "Installing required packages"
 apt-get update
 apt-get install -y git nginx python3 curl dnsutils \
