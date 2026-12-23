@@ -1,8 +1,8 @@
 server {
-    listen 80;
-    listen [::]:80;
-    listen 443 ssl;
-    listen [::]:443 ssl;
+    listen 80 default_server;
+    listen [::]:80 default_server;
+    listen 443 ssl default_server;
+    listen [::]:443 ssl default_server;
 
     ssl_certificate /etc/nginx/ssl/devopsapp.crt;
     ssl_certificate_key /etc/nginx/ssl/devopsapp.key;

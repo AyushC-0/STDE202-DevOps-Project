@@ -80,6 +80,8 @@ fi
 
 [[ "$(readlink -f "$LINK")" == "$SITE" ]] || fail "Unexpected nginx site link."
 
+rm -f /etc/nginx/sites-enabled/default
+
 nginx -t || fail "Nginx configuration is invalid."
 
 systemctl enable --now nginx
