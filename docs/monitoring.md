@@ -11,23 +11,27 @@ Default warning thresholds:
 Custom thresholds:
     DISK_THRESHOLD=90 MEM_THRESHOLD=85 CPU_THRESHOLD=90 ./scripts/monitor.sh
 
-Log location:
-    ~/.local/state/devopsapp/monitor.log
-
 Configurable variables:
 - DISK_THRESHOLD
 - MEM_THRESHOLD
 - CPU_THRESHOLD
 - HEALTH_URL
 - LOG_FILE
+- DISK_PATH (defaults to /)
 
 Exit codes:
 - 0: All checks healthy
 - 1: Threshold exceeded or health check failed
 - 2: Configuration or execution error
 
-Cron schedule:
-    * * * * * /home/atopc/STDE202-DevOps-Project/scripts/monitor.sh >/dev/null 2>&1
+Manual log: ~/.local/state/devopsapp/monitor.log
 
-Replace the script path with the actual repository location
-when deploying on another server.
+Deployed log: /opt/devopsapp/logs/monitor.log
+
+## Automated monitoring
+
+Cron configuration:
+    */5 * * * * devopsapp LOG_FILE=/opt/devopsapp/logs/monitor.log /opt/devopsapp/bin/monitor.sh >/dev/null 2>>/opt/devopsapp/logs/monitor.log
+
+The monitor runs every five minutes as devopsapp.
+Logs rotate daily, retaining seven rotations.
