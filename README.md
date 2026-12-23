@@ -306,21 +306,7 @@ The repository has more than eight meaningful commits covering initialization, a
 
 ### Versioned release
 
-The assignment requires an annotated `v1.0` tag and GitHub release. Once `main` contains the final documentation and has been pushed, check available tags:
-
-```bash
-git log --oneline --graph --all
-git tag -n
-```
-
-If `v1.0` does not already exist, create and push it:
-
-```bash
-git tag -a v1.0 -m "STDE202 DevOps project release"
-git push origin v1.0
-```
-
-Publish the associated GitHub release from the repository's **Releases** page.
+The published [STDE202 DevOps Project v1.0 release](https://github.com/AyushC-0/STDE202-DevOps-Project/releases/tag/v1.0) uses the annotated `v1.0` tag on merged commit `8cba09c`. Source code archives are available on the release page.
 
 ## Repository Structure
 
@@ -360,7 +346,7 @@ STDE202-DevOps-Project/
 
 ## Scope and Limitations
 
-The deployment, security configuration, tests, failure recovery and setup rerun were performed in **WSL2**. The repeatable setup completed successfully on the existing Ubuntu environment; a separate fresh VM was not tested. The HTTPS certificate is self-signed, and Windows host networking and public internet exposure are outside the scope of this lab.
+The deployment, security configuration, tests, failure recovery and setup rerun were performed in **WSL2**. The setup completed successfully on the existing Ubuntu environment and on a fresh Ubuntu 24.04.5 LTS WSL2 distribution (`STDE202-Fresh`), where all five services were active and HTTP/HTTPS health requests returned 200. SSH hardening on the fresh distribution was deferred pending key-login verification. The HTTPS certificate is self-signed, and Windows host networking and public internet exposure are outside the scope of this lab.
 
 ---
 
