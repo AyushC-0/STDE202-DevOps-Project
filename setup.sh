@@ -127,7 +127,7 @@ install -o root -g devopsapp -m 750 \
     "$ROOT/scripts/monitor.sh" "$APP_DIR/bin/monitor.sh"
 
 cat > /etc/cron.d/devopsapp-monitor <<'CRON'
-*/5 * * * * devopsapp LOG_FILE=/opt/devopsapp/logs/monitor.log /opt/devopsapp/bin/monitor.sh >/dev/null 2>&1
+*/5 * * * * devopsapp LOG_FILE=/opt/devopsapp/logs/monitor.log /opt/devopsapp/bin/monitor.sh >/dev/null 2>>/opt/devopsapp/logs/monitor.log
 CRON
 
 chmod 644 /etc/cron.d/devopsapp-monitor
